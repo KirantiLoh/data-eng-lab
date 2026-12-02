@@ -47,7 +47,7 @@ REASONS = {"bad_json", "missing_field", "bad_id", "bad_value", "duplicate_id"}
 def harvest(*args, timeout=600):
     """Run `uv run --project harvest harvest <args>` from the repo root, as the contract says."""
     if not (REPO / "harvest" / "pyproject.toml").exists():
-        pytest.fail("harvest/pyproject.toml does not exist yet (step 1)")
+        pytest.fail("harvest/pyproject.toml does not exist yet (brief, step 2)")
     cmd = ["uv", "run", "--project", str(REPO / "harvest"), "harvest", *map(str, args)]
     p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=timeout)
     if p.returncode != 0:
