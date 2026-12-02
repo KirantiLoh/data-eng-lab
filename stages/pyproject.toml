@@ -1,0 +1,12 @@
+[project]
+name = "stages"
+version = "0.1.0"
+description = "Published black-box checks for every stage. Don't edit: CI runs this copy."
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=8",
+    "pyiceberg[sql-sqlite,pyarrow]>=0.12,<0.13",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
